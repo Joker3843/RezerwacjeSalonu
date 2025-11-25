@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Nowa rezerwacja";
+    var service = ViewBag.Service as RezerwacjeSalonu.Models.Service;
+    var slots = ViewBag.Slots as List<RezerwacjeSalonu.Models.TimeSlot>;
+}
+
+<h2>Rezerwacja usługi: @service?.Name</h2>
+
+@if (slots == null || !slots.Any())
+{
+    <p class="text-danger">
+        Brak dostępnych terminów dla tej usługi. Skontaktuj się z recepcją lub spróbuj później.
+    </p>
+
+    <a asp-controller="Services" asp-action="Index" class="btn btn-secondary">Powrót do usług</a>
+}
+else
+{
+    <form asp-action="Create" method="post" id="reservation-form">
+        <input type="hidden" name="serviceId" value="@service?.Id" />
+
+        <div class="form-group">
+            <label for="slot-select">Wybierz termin:</label>
+            <select id="slot-select" name="timeSlotId" class="form-control" required>
+                <option value="">-- wybierz termin --</option>
+                @foreach (var s in slots)
+                {
+                    <option value="@s.Id">
+                        @s.Start.ToString("yyyy-MM-dd HH:mm")
+                    </option>
+                }
+            </select>
+            <span id="slot-error" class="text-danger"></span>
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-primary">Zarezerwuj</button>
+        <a asp-controller="Services" asp-action="Index" class="btn btn-secondary">Powrót do usług</a>
+    </form>
+
+    @section Scripts {
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const form = document.getElementById('reservation-form');
+                const select = document.getElementById('slot-select');
+                const errorSpan = document.getElementById('slot-error');
+
+                form.addEventListener('submit', function (e) {
+                    errorSpan.textContent = '';
+
+                    if (!select.value) {
+                        errorSpan.textContent = 'Musisz wybrać termin z listy.';
+                        e.preventDefault();
+                    }
+                });
+            });
+        </script>
+    }
+}

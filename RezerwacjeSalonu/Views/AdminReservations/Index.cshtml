@@ -1,0 +1,115 @@
+﻿@model IEnumerable<RezerwacjeSalonu.Models.Reservation>
+
+<div class="page-title">
+    <div>
+        <h1>Panel administratora</h1>
+        <div class="page-subtitle">Podsumowanie rezerwacji w salonie</div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-2 mb-3">
+        <div class="card app-card dashboard-card text-center">
+            <div class="card-body">
+                <h5>Wszystkie</h5>
+                <h3>@ViewBag.Total</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2 mb-3">
+        <div class="card app-card dashboard-card text-center">
+            <div class="card-body">
+                <h5>Oczekujące</h5>
+                <h3>@ViewBag.Pending</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2 mb-3">
+        <div class="card app-card dashboard-card text-center">
+            <div class="card-body">
+                <h5>Zatwierdzone</h5>
+                <h3>@ViewBag.Approved</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2 mb-3">
+        <div class="card app-card dashboard-card text-center">
+            <div class="card-body">
+                <h5>Anulowane</h5>
+                <h3>@ViewBag.Cancelled</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2 mb-3">
+        <div class="card app-card dashboard-card text-center">
+            <div class="card-body">
+                <h5>Dzisiaj</h5>
+                <h3>@ViewBag.Today</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-3">Rezerwacje – panel administratora</h2>
+
+
+
+<div class="card app-card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Użytkownik</th>
+                    <th>Usługa</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th class="text-end">Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var status = item.Status ?? "";
+                    var badgeClass = status == "Approved"
+                    ? "bg-success"
+                    : status == "Pending"
+                    ? "bg-warning text-dark"
+                    : "bg-danger";
+
+                    <tr>
+                        <td>@item.User?.Email</td>
+                        <td>@item.Service?.Name</td>
+                        <td>@item.Date.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <span class="badge status-badge @badgeClass">
+                                @status
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            @if (status == "Pending")
+                            {
+                                <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-success">Zatwierdź</button>
+                                </form>
+                                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Anuluj</button>
+                                </form>
+                            }
+                            else if (status == "Approved")
+                            {
+                                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Anuluj</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted" style="font-size:0.85rem;">Brak akcji</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,28 @@
+﻿@model RezerwacjeSalonu.Models.Reservation
+
+@{
+    ViewData["Title"] = "Edycja rezerwacji";
+}
+
+<h2>Edycja rezerwacji</h2>
+
+<h4>@Model.Service.Name</h4>
+<hr />
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="form-group">
+        <label>Nowa data i godzina:</label>
+        <input type="datetime-local"
+               name="date"
+               class="form-control"
+               value="@Model.Date.ToString("yyyy-MM-ddTHH:mm")"
+               required />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Zapisz</button>
+    <a asp-action="Index" class="btn btn-secondary">Powrót</a>
+</form>

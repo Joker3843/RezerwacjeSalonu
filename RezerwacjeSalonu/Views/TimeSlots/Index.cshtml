@@ -1,0 +1,50 @@
+﻿@model IEnumerable<RezerwacjeSalonu.Models.TimeSlot>
+
+<div class="page-title">
+    <div>
+        <h1>Terminy</h1>
+        <div class="page-subtitle">Zarządzanie dostępnymi slotami dla usług</div>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        Dodaj termin
+    </a>
+</div>
+
+<div class="card app-card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Usługa</th>
+                    <th>Data</th>
+                    <th>Zajęty</th>
+                    <th class="text-end">Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Service?.Name</td>
+                        <td>@item.Start.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            @if (item.IsBooked)
+                            {
+                                <span class="badge status-badge bg-success">Zarezerwowany</span>
+                            }
+                            else
+                            {
+                                <span class="badge status-badge bg-secondary">Wolny</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary me-1">Edytuj</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Usuń</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card app-card mb-4">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="mb-3">Witamy w systemie rezerwacji salonu</h1>
+                <p class="text-muted mb-4">
+                    Zarezerwuj wizytę w kilka kliknięć, sprawdź swoje nadchodzące terminy
+                    albo zarządzaj rezerwacjami jako administrator.
+                </p>
+
+                <div class="row g-3">
+                   
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0">
+                            <div class="card-body p-0">
+                                <h5>Klient</h5>
+                                <p class="text-muted" style="font-size:0.9rem;">
+                                    Przeglądaj dostępne usługi i rezerwuj dogodny termin.
+                                </p>
+                                <a asp-controller="Services" asp-action="Index" class="btn btn-primary w-100">
+                                    Przeglądaj usługi
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                  
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0">
+                            <div class="card-body p-0">
+                                <h5>Moje wizyty</h5>
+                                <p class="text-muted" style="font-size:0.9rem;">
+                                    Zobacz listę swoich rezerwacji, zmień termin lub anuluj wizytę.
+                                </p>
+                                <a asp-controller="Reservations" asp-action="My" class="btn btn-outline-secondary w-100">
+                                    Moje rezerwacje
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body p-0">
+                                    <h5>Administrator</h5>
+                                    <p class="text-muted" style="font-size:0.9rem;">
+                                        Zarządzaj usługami, terminami i rezerwacjami klientów.
+                                    </p>
+                                    <a asp-controller="AdminReservations" asp-action="Index" class="btn btn-outline-primary w-100">
+                                        Panel administratora
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                      
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body p-0">
+                                    <h5>Terminy </h5>
+                                    <p class="text-muted" style="font-size:0.9rem;">
+                                        Dodawaj, edytuj i usuwaj terminy dostępne dla klientów w kalendarzu salonu.
+                                    </p>
+                                    <a asp-controller="TimeSlots" asp-action="Index"
+                                       class="btn btn-outline-primary w-100">
+                                        Zarządzaj terminami
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
