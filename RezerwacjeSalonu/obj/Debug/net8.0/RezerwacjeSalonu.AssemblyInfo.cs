@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RezerwacjeSalonu")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff2eee1452b69ba384d38fd7107d3c4e4716e7f1")]
 [assembly: System.Reflection.AssemblyProductAttribute("RezerwacjeSalonu")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RezerwacjeSalonu")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
