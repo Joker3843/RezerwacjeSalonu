@@ -88,16 +88,32 @@
                         <td class="text-end">
                             @if (status == "Pending")
                             {
-                                <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <form asp-action="Approve"
+                                      asp-route-id="@item.Id"
+                                      method="post"
+                                      class="d-inline"
+                                      data-confirm="Na pewno ZATWIERDZIĆ tę rezerwację?">
+                                    @Html.AntiForgeryToken()
                                     <button type="submit" class="btn btn-sm btn-success">Zatwierdź</button>
                                 </form>
-                                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+
+                                <form asp-action="Cancel"
+                                      asp-route-id="@item.Id"
+                                      method="post"
+                                      class="d-inline"
+                                      data-confirm="Na pewno ANULOWAĆ tę rezerwację?">
+                                    @Html.AntiForgeryToken()
                                     <button type="submit" class="btn btn-sm btn-outline-danger">Anuluj</button>
                                 </form>
                             }
                             else if (status == "Approved")
                             {
-                                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <form asp-action="Cancel"
+                                      asp-route-id="@item.Id"
+                                      method="post"
+                                      class="d-inline"
+                                      data-confirm="Na pewno ANULOWAĆ zatwierdzoną rezerwację?">
+                                    @Html.AntiForgeryToken()
                                     <button type="submit" class="btn btn-sm btn-outline-danger">Anuluj</button>
                                 </form>
                             }
